@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111611">
+<link rel="icon" href="data:,">
+<title>ASHLAND — The Last Light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Ashland home"><span class="brand-mark">A</span><span>ASH<span class="brand-muted">LAND</span><small>THE LAST LIGHT</small></span></a>
+    <div class="world-status"><span class="live-dot"></span><span>THE COMMONS</span><i> / </i><span id="weather">CLEAR SKIES</span></div>
+    <div class="top-right"><span class="day-label">DAY <b id="day">04</b></span><span class="divider"></span><span class="time-label" id="clock">08:42 AM</span><button class="icon-btn" id="soundBtn" title="Toggle sound" aria-label="Toggle sound">♫</button><button class="icon-btn" id="helpBtn" title="Controls" aria-label="Controls">?</button></div>
+  </header>
+  <main class="layout">
+    <aside class="left-rail">
+      <section class="profile card">
+        <div class="section-kicker">FIELD OPERATIVE <span class="online">● ACTIVE</span></div>
+        <div class="profile-row"><div class="avatar"><span>✦</span></div><div><div class="profile-name">Wanderer</div><div class="profile-sub">SCAVENGER · LVL 03</div></div></div>
+        <div class="vitals"><div class="vital-label"><span>VITALS</span><span id="hpText">82 / 100</span></div><div class="meter"><i id="hpBar" style="width:82%"></i></div><div class="vital-label rads-label"><span>RADIATION</span><span id="radText">12%</span></div><div class="meter radiation"><i id="radBar" style="width:12%"></i></div></div>
+      </section>
+      <section class="mission card"><div class="section-kicker">CURRENT OBJECTIVE <span class="target-icon">⌖</span></div><h2 id="questTitle">A place to call home</h2><p id="questText">Find the old relay station and make it safe enough to build.</p><div class="quest-progress"><span id="questProgress">01</span><div class="progress-track"><i id="questBar" style="width:28%"></i></div><span>03</span></div><div class="quest-reward">✧ &nbsp; REWARD <b>80 XP · 25 CAPS</b></div></section>
+      <section class="map-card card"><div class="section-kicker">LOCAL MAP <span class="map-expand">N <span>↑</span></span></div><div class="mini-map" id="miniMap"><div class="map-grid"></div><div class="map-road"></div><span class="map-dot player-dot"></span><span class="map-dot home-dot"></span><span class="map-dot danger-dot"></span><span class="map-label label-home">RELAY</span><span class="map-label label-danger">HOSTILES</span><span class="map-you">YOU</span></div><div class="map-footer"><span><i class="legend you"></i> YOU</span><span><i class="legend base"></i> SETTLEMENT</span></div></section>
+      <div class="hint-card"><span class="hint-glyph">◈</span><div><b>FIELD TIP</b><p id="tipText">Scrap and timber are the foundation of every good settlement.</p></div></div>
+    </aside>
+    <section class="world-panel">
+      <div class="world-topline"><div class="location"><span class="location-pin">⌖</span><div><small>YOU ARE EXPLORING</small><b id="locationName">CINDER CREEK</b></div></div><div class="world-coords"><span id="weatherIcon">☼</span> 18°C &nbsp;·&nbsp; <span id="coordText">N 04.2 / E 11.8</span></div></div>
+      <div class="game-viewport" id="viewport"><canvas id="world" aria-label="Open-world game map"></canvas>
+        <div class="canvas-vignette"></div><div class="compass"><span>N</span><div class="compass-dial">⌃</div><span>S</span></div>
+        <div class="zone-label"><span class="zone-line"></span><div><b>CINDER CREEK</b><small>THE COMMONS · SECTOR 04</small></div><span class="zone-line"></span></div>
+        <div class="interaction" id="interaction"><span class="interact-key">E</span><span id="interactionText">SEARCH SUPPLY CRATE</span></div>
+        <div class="combat-toast" id="toast"></div>
+        <div class="controls-hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>SPACE</kbd> FIRE <span>·</span> <kbd>E</kbd> INTERACT</div>
+        <div class="touch-controls" id="touchControls"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><button id="touchFire">FIRE</button></div>
+      </div>
+      <div class="world-footer"><div class="weapon"><div class="weapon-art">⌁</div><div><small>EQUIPPED</small><b>PIPE RIFLE <span>· 7.62</span></b></div></div><div class="ammo"><span class="ammo-num" id="ammoCount">08</span><span class="ammo-divider">/</span><span class="ammo-total">32</span><small>ROUNDS</small></div><div class="quick-actions"><button class="action-btn" id="healBtn"><span>✚</span><div>STIMPACK<small id="stimCount">03</small></div><kbd>Q</kbd></button><button class="action-btn" id="buildQuick"><span>⌂</span><div>SETTLEMENT<small>BUILD & MANAGE</small></div><kbd>B</kbd></button></div></div>
+    </section>
+    <aside class="right-rail">
+      <section class="resources card"><div class="section-kicker">YOUR PACK <button class="dots" aria-label="More inventory">···</button></div><div class="resource-grid"><div class="resource"><span class="resource-icon wood">⌁</span><div><b id="woodCount">12</b><small>TIMBER</small></div></div><div class="resource"><span class="resource-icon steel">◈</span><div><b id="steelCount">08</b><small>SCRAP</small></div></div><div class="resource"><span class="resource-icon food">❋</span><div><b id="foodCount">06</b><small>RATIONS</small></div></div><div class="resource"><span class="resource-icon caps">◉</span><div><b id="capCount">42</b><small>CAPS</small></div></div></div></section>
+      <section class="settlement-card card"><div class="section-kicker">SETTLEMENTS <span class="settle-limit">01 <i>/</i> 04</span></div><div class="settlement-name"><span class="settlement-emblem">⌂</span><div><b>RELAY STATION</b><small><span class="status-dot"></span> YOUR HOME BASE</small></div><button id="manageBtn" class="arrow-btn" aria-label="Manage settlement">↗</button></div><div class="settle-stats"><div><b id="population">02</b><small>PEOPLE</small></div><div><b>64<span>%</span></b><small>HAPPINESS</small></div><div><b id="defense">08</b><small>DEFENSE</small></div></div><div class="defense-meter"><i style="width:44%"></i></div><div class="settle-footer"><span>▧ &nbsp; 2 STRUCTURES</span><button id="settlementBtn">MANAGE BASE <span>→</span></button></div></section>
+      <section class="caravan-card card"><div class="section-kicker">SUPPLY NETWORK <span class="network-live">● LIVE</span></div><div class="route-visual"><div class="route-node"><span class="node-house">⌂</span><small>RELAY</small></div><div class="route-path"><i></i><span>CARAVAN ROUTE</span></div><div class="route-node outpost-node"><span class="node-house">⌂</span><small>— — —</small></div></div><div class="route-status"><span class="route-status-dot"></span><span>NO ACTIVE ROUTES</span><button id="routeBtn">+ CONNECT</button></div></section>
+      <section class="people-card card"><div class="section-kicker">SETTLERS <button class="recruit-link" id="recruitBtn">+ RECRUIT</button></div><div class="settler"><div class="settler-avatar avatar-one">M</div><div class="settler-info"><b>MARA VENN</b><small>SCAVENGER · GATHERING</small></div><span class="settler-state">⌁</span></div><div class="settler"><div class="settler-avatar avatar-two">T</div><div class="settler-info"><b>TOMAS REED</b><small>GUARD · ON WATCH</small></div><span class="settler-state guard-state">◈</span></div><div class="recruit-note">A safe home is a growing home.</div></section>
+      <section class="threat-card"><span class="threat-icon">!</span><div><b>THREAT LEVEL <i>LOW</i></b><small>Quiet now. Keep your guard up.</small></div><span class="threat-pulse"></span></section>
+    </aside>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-eyebrow" id="modalEyebrow">FIELD OPERATIONS</div><h2 id="modalTitle">Settlement management</h2><div id="modalBody"></div></section></div>
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<script src="game.js"></script>
+</body>
+</html>

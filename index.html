@@ -31,7 +31,8 @@
     </aside>
     <section class="world-panel">
       <div class="world-topline"><div class="location"><span class="location-pin">⌖</span><div><small>YOU ARE EXPLORING</small><b id="locationName">CINDER CREEK</b></div></div><div class="world-coords"><span id="weatherIcon">☼</span> 18°C &nbsp;·&nbsp; <span id="coordText">N 04.2 / E 11.8</span></div></div>
-      <div class="game-viewport" id="viewport"><canvas id="world" aria-label="Open-world game map"></canvas>
+      <div class="game-viewport view-third" id="viewport"><canvas id="world" aria-label="Open-world game map"></canvas>
+        <div class="view-switch" aria-label="Camera view"><button id="thirdPersonBtn" class="active" type="button">3RD</button><button id="topDownBtn" type="button">TOP</button></div>
         <div class="canvas-vignette"></div><div class="compass"><span>N</span><div class="compass-dial">⌃</div><span>S</span></div>
         <div class="zone-label"><span class="zone-line"></span><div><b>CINDER CREEK</b><small>THE COMMONS · SECTOR 04</small></div><span class="zone-line"></span></div>
         <div class="interaction" id="interaction"><span class="interact-key">E</span><span id="interactionText">SEARCH SUPPLY CRATE</span></div>
